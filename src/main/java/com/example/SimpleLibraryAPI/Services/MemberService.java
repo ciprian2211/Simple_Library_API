@@ -44,4 +44,8 @@ public class MemberService {
         Member member = getMemberById(id);
         memberRepository.delete(member);
     }
+
+    public List<Member> getMemberByEmail(String email) {
+        return memberRepository.findByEmailContainingIgnoreCase(email);
+    }
 }

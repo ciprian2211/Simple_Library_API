@@ -71,4 +71,8 @@ public class BookService {
         }
         return false;
     }
+
+    public List<Book> getBookByTitle(String title) {
+            return bookRepository.findByTitleContainingIgnoreCase(title);
+    }
 }

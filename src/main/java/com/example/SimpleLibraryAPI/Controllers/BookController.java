@@ -70,4 +70,10 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT)
                 .build();
     }
+
+    @GetMapping ("/books/search")
+    public ResponseEntity<List<Book>> getBookByTitle(@RequestParam String title){
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(bookService.getBookByTitle(title));
+    }
 }

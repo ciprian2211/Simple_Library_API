@@ -46,4 +46,10 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT)
                 .build();
     }
+
+    @GetMapping("/members/search")
+    public ResponseEntity<List<Member>> getMemberByEmail(@RequestParam String email){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(memberService.getMemberByEmail(email));
+    }
 }
