@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 @Entity
@@ -29,5 +28,7 @@ public class Book {
 
     @ManyToOne
     @JoinColumn(name = "member_id")
-    private Member borrowedBy;
+    private Member borrowedBy = null;
+
+
 }

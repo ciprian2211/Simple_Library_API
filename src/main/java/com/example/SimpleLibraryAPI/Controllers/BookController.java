@@ -31,9 +31,9 @@ public class BookController {
     }
 
     @PostMapping("/books")
-    public ResponseEntity<Book> addBook(@RequestBody Book book){
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(bookService.addBook(book));
+    public ResponseEntity<Book> addBook(@RequestBody Book book) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(bookService.addBook(book));
     }
 
     @PutMapping("/books/{id}")
@@ -45,6 +45,28 @@ public class BookController {
     @DeleteMapping("/books/{id}")
     public ResponseEntity<Void> deleteBook(@PathVariable Long id){
         bookService.deleteBook(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT)
+                .build();
+    }
+
+    @PatchMapping("/books/{bookId}/borrow/{memberId}")
+    public ResponseEntity<Book> borrowBook(@PathVariable Long bookId,@PathVariable Long memberId){
+        Book borrowedBook = bookService.borrowBook(bookId,memberId);
+        if(borrowedBook == null){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .build();
+        }
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(borrowedBook);
+    }
+
+    @PatchMapping("/books/{bookId}/return")
+    public ResponseEntity<Void> returnBook(@PathVariable Long bookId){
+        boolean success = bookService.returnBook(bookId);
+        if(!success){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .build();
+        }
         return ResponseEntity.status(HttpStatus.NO_CONTENT)
                 .build();
     }
