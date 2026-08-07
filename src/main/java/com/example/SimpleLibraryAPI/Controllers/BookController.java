@@ -76,4 +76,9 @@ public class BookController {
             return ResponseEntity.status(HttpStatus.OK)
                     .body(bookService.getBookByTitle(title));
     }
+    @GetMapping ("/books/available")
+    public ResponseEntity<List<Book>> getAvailableBooks(){
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(bookService.getAvailableBooks());
+    }
 }
