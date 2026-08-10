@@ -88,7 +88,7 @@ const BookCard = ({book,onDeleteSuccess}) => {
             Id: <span className='text-blue-300'>{localBook.id}</span>
           </h3>
           <h3 className='text-blue-500 p-2 m-2'>
-            Email: <span className='text-blue-300'>{localBook.isbn}</span>
+            ISBN: <span className='text-blue-300'>{localBook.isbn}</span>
           </h3>
           <h3 className='text-blue-500 p-2 m-2'>
       Borrowed by: {!localBook.borrowedBy ? (
